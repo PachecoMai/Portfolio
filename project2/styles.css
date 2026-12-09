@@ -1,0 +1,44 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #FFCCEA;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.cafe-card {
+  color: #ffffff;
+  text-align: center;
+  width: min(50%, 600px);
+  margin: 8% auto 3rem;
+}
+
+.cafe-card img {
+  display: block;
+  border: 5px solid #ffffff;
+  width: 100%;
+  height: auto;
+}
+
+.cafe-card h1 {
+  font-family: "Libre Baskerville", serif;
+  text-transform: uppercase;
+  margin: 1rem 0 0.4rem;
+}
+
+.cafe-card p {
+  font-weight: bold;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .cafe-card {
+    width: 88%;
+    margin-top: 2rem;
+  }
+}

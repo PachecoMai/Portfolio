@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoSort — Proper Recycling &amp; Waste Sorting Game</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>EcoSort Waste &amp; Recycling Guide</h1>
+    <p class="subtitle">
+      Drag each item on the right into the matching bin on the left (or click an item, then click a bin) to learn how to sort properly.
+    </p>
+
+    <div class="scoreboard" aria-live="polite">
+      <div class="stat-pill stat-score">Score: <span id="score">0</span></div>
+      <div class="stat-pill stat-streak">Streak: <span id="streak">0</span></div>
+      <div class="stat-pill stat-remaining">Left: <span id="remaining">0</span></div>
+      <button type="button" id="reset-btn" class="reset-btn">Reset Game</button>
+    </div>
+  </header>
+
+  <main class="game-layout">
+    <!-- Left Column: Waste Bins -->
+    <section class="bins-panel" aria-label="Waste and recycling bins">
+      <div class="panel-header">
+        <h2>Sorting Bins</h2>
+        <span class="hint-text">Drop items here</span>
+      </div>
+      <div id="bins-grid" class="bins-grid"></div>
+    </section>
+
+    <!-- Right Column: Draggable Items -->
+    <section class="items-panel" aria-label="Items to sort">
+      <div class="panel-header">
+        <h2>Items to Sort</h2>
+        <span class="hint-text">Drag left onto a bin</span>
+      </div>
+      <div id="items-grid" class="items-grid"></div>
+    </section>
+  </main>
+
+  <!-- Feedback Popup Toast -->
+  <div id="feedback-popup" class="feedback-popup" role="alert" aria-live="assertive">
+    <strong id="feedback-title">Correct!</strong>
+    <p id="feedback-detail"></p>
+  </div>
+
+  <!-- Completion Modal -->
+  <div id="win-modal" class="win-modal" hidden>
+    <div class="win-card">
+      <h2>All Sorted!</h2>
+      <p id="win-summary"></p>
+      <button type="button" id="play-again-btn" class="reset-btn">Play Again</button>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
